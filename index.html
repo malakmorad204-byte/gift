@@ -1,0 +1,69 @@
+```<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هدية</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{display:flex;min-height:100vh;padding:20px;color:#fff;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","Segoe UI",Tahoma,sans-serif;
+background:repeating-linear-gradient(90deg,#0a3a1d 0 70px,#0d4625 70px 140px)}
+body:after{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,transparent,rgba(0,0,0,.65));pointer-events:none}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.f{position:absolute;top:-60px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg);opacity:0}}
+.card{margin:auto;position:relative;z-index:2;text-align:center;padding:44px 28px;border-radius:26px;
+background:rgba(255,255,255,.07);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);
+box-shadow:0 24px 70px rgba(0,0,0,.6);max-width:340px;width:100%;animation:pop .7s ease}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.ball{font-size:88px;display:inline-block;cursor:pointer;animation:bounce 1.4s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(20deg)}}
+h1{font-size:24px;margin:18px 0 10px}
+p{font-size:16px;line-height:1.95;white-space:pre-line;opacity:.95}
+.small{font-size:13px;opacity:.6;margin-top:12px}
+#out{display:none}
+#out.show{display:block;animation:pop .8s ease}
+.jersey{width:140px;height:150px;margin:0 auto 6px;position:relative;border-radius:14px 14px 40px 40px;
+background:linear-gradient(160deg,#7b0f2b,#4a0518);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.jersey:before,.jersey:after{content:"";position:absolute;top:6px;width:38px;height:38px;background:#0d4625;border-radius:50%}
+.jersey:before{left:-13px}.jersey:after{right:-13px}
+.num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:800;letter-spacing:2px;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+.nm{font-size:15px;letter-spacing:5px;opacity:.85;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div id="fx"></div>
+<div class="card">
+  <div id="in">
+    <div class="ball" onclick="go()">⚽</div>
+    <h1>دوس على الكورة</h1>
+    <p class="small">فيه حاجة مستنياك</p>
+  </div>
+  <div id="out">
+    <div class="jersey"><div class="num">10</div></div>
+    <div class="nm">MAZEN</div>
+    <p>مازن..
+مش عارفة أقول إيه بصراحة.
+بس من يوم ما عرفتك وأنا مبسوطة، وكل حاجة بقيت أحلى.
+بقيت بستنى رسايلك، وبفكر فيك قبل ما أنام.
+وانت أحلى من جون في الدقيقة 90.
+وأنا مش عايزة الماتش يخلص.
+بحبك 🤍</p>
+    <p class="small">من ملك</p>
+  </div>
+</div>
+<script>
+var fx=document.getElementById('fx'),em=['⚽','✨','🏆','🤍','💫'];
+function go(){
+document.getElementById('in').style.display='none';
+document.getElementById('out').classList.add('show');
+for(var i=0;i<80;i++){
+var d=document.createElement('div');d.className='f';d.textContent=em[i%em.length];
+d.style.left=Math.random()*100+'%';d.style.fontSize=(14+Math.random()*22)+'px';
+d.style.animationDuration=(2+Math.random()*2.5)+'s';d.style.animationDelay=(Math.random()*.8)+'s';
+fx.appendChild(d);}
+}
+</script>
+</body>
+</html>```
