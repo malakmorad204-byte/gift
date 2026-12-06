@@ -1,69 +1,40 @@
-```<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>هدية</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>⚽</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{display:flex;min-height:100vh;padding:20px;color:#fff;
-font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","Segoe UI",Tahoma,sans-serif;
-background:repeating-linear-gradient(90deg,#0a3a1d 0 70px,#0d4625 70px 140px)}
-body:after{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,transparent,rgba(0,0,0,.65));pointer-events:none}
-#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
-.f{position:absolute;top:-60px;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(115vh) rotate(540deg);opacity:0}}
-.card{margin:auto;position:relative;z-index:2;text-align:center;padding:44px 28px;border-radius:26px;
-background:rgba(255,255,255,.07);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);
-box-shadow:0 24px 70px rgba(0,0,0,.6);max-width:340px;width:100%;animation:pop .7s ease}
-@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
-.ball{font-size:88px;display:inline-block;cursor:pointer;animation:bounce 1.4s ease-in-out infinite}
-@keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(20deg)}}
-h1{font-size:24px;margin:18px 0 10px}
-p{font-size:16px;line-height:1.95;white-space:pre-line;opacity:.95}
-.small{font-size:13px;opacity:.6;margin-top:12px}
-#out{display:none}
-#out.show{display:block;animation:pop .8s ease}
-.jersey{width:140px;height:150px;margin:0 auto 6px;position:relative;border-radius:14px 14px 40px 40px;
-background:linear-gradient(160deg,#7b0f2b,#4a0518);box-shadow:0 14px 40px rgba(0,0,0,.5)}
-.jersey:before,.jersey:after{content:"";position:absolute;top:6px;width:38px;height:38px;background:#0d4625;border-radius:50%}
-.jersey:before{left:-13px}.jersey:after{right:-13px}
-.num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:800;letter-spacing:2px;text-shadow:0 3px 10px rgba(0,0,0,.5)}
-.nm{font-size:15px;letter-spacing:5px;opacity:.85;margin-bottom:14px}
-</style>
-</head>
-<body>
-<div id="fx"></div>
-<div class="card">
-  <div id="in">
-    <div class="ball" onclick="go()">⚽</div>
-    <h1>دوس على الكورة</h1>
-    <p class="small">فيه حاجة مستنياك</p>
-  </div>
-  <div id="out">
-    <div class="jersey"><div class="num">10</div></div>
-    <div class="nm">MAZEN</div>
-    <p>مازن..
-مش عارفة أقول إيه بصراحة.
-بس من يوم ما عرفتك وأنا مبسوطة، وكل حاجة بقيت أحلى.
-بقيت بستنى رسايلك، وبفكر فيك قبل ما أنام.
-وانت أحلى من جون في الدقيقة 90.
-وأنا مش عايزة الماتش يخلص.
-بحبك 🤍</p>
-    <p class="small">من ملك</p>
-  </div>
-</div>
+html,body{height:100%;overflow:hidden;background:#050b14;color:#fff;font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif}
+#s{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;transition:.6s}
+#s.gone{opacity:0;pointer-events:none}
+.sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#123a5e,#071426 45%,#03070d)}
+.p{position:relative;height:46vh;background:linear-gradient(to top,#0b5c2e,#0f7a3d 60%,#0a4a26);box-shadow:0 -30px 80px rgba(0,0,0,.7)}
+.b{position:absolute;left:50%;bottom:22%;margin-left:-32px;font-size:64px;cursor:pointer;animation:idle 2s ease-in-out infinite}
+@keyframes idle{50%{transform:translateY(-16px) rotate(25deg)}}
+.b.kick{animation:kick .7s cubic-bezier(.4,0,.9,.6) forwards}
+@keyframes kick{to{transform:translateY(-260px) scale(.25) rotate(720deg);opacity:0}}
+.t{position:absolute;bottom:6%;width:100%;text-align:center;font-size:15px;opacity:.8}
+.g{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:900;opacity:0;text-shadow:0 0 40px #7ef7a8;pointer-events:none}
+.g.on{animation:gp 1.1s ease forwards}
+@keyframes gp{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.15)}70%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
+#r{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;pointer-events:none;transition:.8s;z-index:6}
+#r.on{opacity:1}
+.c{width:100%;max-width:350px;text-align:center;padding:30px 22px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(24px);transition:.8s}
+#r.on .c{transform:none}
+.n{font-size:86px;font-weight:900;line-height:1;background:linear-gradient(160deg,#fff,#9fe7bd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nm{font-size:13px;letter-spacing:6px;opacity:.8;margin:6px 0 18px}
+.m{font-size:16px;line-height:2;white-space:pre-line}
+#f{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.x{position:absolute;top:-40px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+</style></head><body>
+<div id="s"><div class="sky"></div><div class="p"><div class="b" id="b" onclick="k()">⚽</div><div class="t" id="t">دوس على الكورة</div></div></div>
+<div class="g" id="g">GOAL!</div>
+<div id="r"><div class="c"><div class="n">10</div><div class="nm">MAZEN</div><div class="m" id="m"></div></div></div>
+<div id="f"></div>
 <script>
-var fx=document.getElementById('fx'),em=['⚽','✨','🏆','🤍','💫'];
-function go(){
-document.getElementById('in').style.display='none';
-document.getElementById('out').classList.add('show');
-for(var i=0;i<80;i++){
-var d=document.createElement('div');d.className='f';d.textContent=em[i%em.length];
-d.style.left=Math.random()*100+'%';d.style.fontSize=(14+Math.random()*22)+'px';
-d.style.animationDuration=(2+Math.random()*2.5)+'s';d.style.animationDelay=(Math.random()*.8)+'s';
-fx.appendChild(d);}
-}
-</script>
-</body>
-</html>```
+var T="مازن..\nمش عارفة أقول إيه بصراحة.\nبس من يوم ما عرفتك وأنا مبسوطة، وكل حاجة بقيت أحلى.\nبقيت بستنى رسايلك، وبفكر فيك قبل ما أنام.\nوانت أحلى من جون في الدقيقة 90.\nوأنا مش عايزة الماتش يخلص.\nبحبك 🤍";
+function k(){var b=document.getElementById('b');if(b.className.indexOf('kick')>0)return;b.className='b kick';document.getElementById('t').style.display='none';
+setTimeout(function(){document.getElementById('g').className='g on';boom();},420);
+setTimeout(function(){document.getElementById('s').className='gone';document.getElementById('r').className='on';ty();},1500);}
+function boom(){var f=document.getElementById('f'),e=['⚽','✨','🏆','🤍','💫','⭐'];
+for(var i=0;i<80;i++){var d=document.createElement('div');d.className='x';d.textContent=e[i%6];d.style.left=Math.random()*100+'%';d.style.fontSize=(12+Math.random()*22)+'px';d.style.animationDuration=(1.8+Math.random()*2.2)+'s';d.style.animationDelay=(Math.random()*.7)+'s';f.appendChild(d);}}
+function ty(){var el=document.getElementById('m'),i=0,t=setInterval(function(){el.textContent=T.slice(0,i++);if(i>T.length)clearInterval(t);},34);}
+</script></body></html>
